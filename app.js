@@ -5,15 +5,16 @@ const quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- Datos de la demo (ficticios): editar acá ----------
    caja: lugar del departamento en la foto del edificio (fracción de 0 a 1)
-   zoom: a dónde y cuánto se acerca la cámara antes de empezar el video
-   desde / hasta / vel: tramo del video que se usa (en segundos) y su velocidad
+   El vuelo de cada uno (video/vuelo.mp4 y vuelo-b.mp4) arranca en la foto del edificio y termina en la vista inicial del living
    mira: hacia dónde arranca la cámara 360. puertas: botones dentro de la foto (u, v de 0 a 1) */
 const DEPTOS = {
   a: {
     nombre: '10° A', estilo: 'Luminoso, con balcón al río', amb: 3, sup: '92 m²', lado: 'izq',
-    caja: [.331, .2948, .0745, .052], zoom: { x: .366, y: .326, s: 6 }, desde: 5.95, hasta: 9, vel: 1.2,
+    caja: [.331, .2948, .0745, .052],
     salas: {
-      living: { mira: .47, puertas: [{ u: .79, v: .5, ir: 'balcon', t: 'Salir al balcón' }] },
+      living: { mira: .47, puertas: [{ u: .79, v: .5, ir: 'balcon', t: 'Salir al balcón' }, { u: .345, v: .5, ir: 'cocina', t: 'Ir a la cocina' }] },
+      cocina: { mira: .44, puertas: [{ u: .2, v: .5, ir: 'living', t: 'Ir al living' }, { u: .375, v: .5, ir: 'dormitorio', t: 'Ir al dormitorio' }, { u: .785, v: .5, ir: 'bano', t: 'Ir al baño' }] },
+      bano: { mira: .5, puertas: [{ u: .285, v: .5, ir: 'dormitorio', t: 'Ir al dormitorio' }] },
       dormitorio: { mira: .5, puertas: [{ u: .655, v: .5, ir: 'living', t: 'Ir al living' }, { u: .86, v: .5, ir: 'balcon', t: 'Salir al balcón' }] },
       balcon: { mira: .5, puertas: [{ u: .95, v: .5, ir: 'living', t: 'Entrar al living' }] },
       planta: {}
@@ -21,9 +22,11 @@ const DEPTOS = {
   },
   b: {
     nombre: '7° B', estilo: 'Loft con ladrillo a la vista', amb: 2, sup: '74 m²', lado: 'der',
-    caja: [.5945, .4511, .0745, .052], zoom: { x: .6292, y: .4704, s: 5 }, desde: 1, hasta: 8.3, vel: 2.4,
+    caja: [.5945, .4511, .0745, .052],
     salas: {
-      living: { mira: .38, puertas: [{ u: .225, v: .5, ir: 'dormitorio', t: 'Ir al dormitorio' }] },
+      living: { mira: .38, puertas: [{ u: .225, v: .5, ir: 'dormitorio', t: 'Ir al dormitorio' }, { u: .33, v: .47, ir: 'cocina', t: 'Ir a la cocina' }] },
+      cocina: { mira: .52, puertas: [{ u: .71, v: .5, ir: 'living', t: 'Ir al living' }, { u: .335, v: .5, ir: 'bano', t: 'Ir al baño' }] },
+      bano: { mira: .42, puertas: [{ u: .225, v: .5, ir: 'dormitorio', t: 'Ir al dormitorio' }] },
       dormitorio: { mira: .5, puertas: [{ u: .765, v: .5, ir: 'living', t: 'Ir al living' }] }
     }
   }
@@ -48,12 +51,6 @@ function encuadrar() {
   marco = { w, h, cubre, a, x: (w - a) / 2, y: celu ? 52 : (h - a / RATIO) / 2 };
   Object.assign(lienzo.style, { width: a + 'px', height: a / RATIO + 'px', left: marco.x + 'px', top: marco.y + 'px' });
 }
-function alejar() { demo.classList.remove('acercando'); lienzo.style.transform = ''; }
-function acercar(z) {
-  const { w, h, cubre, a, x, y } = marco, s = z.s * cubre / a;
-  demo.classList.add('acercando');
-  lienzo.style.transform = `translate(${w / 2 - x - z.x * a * s}px,${h / 2 - y - z.y * a / RATIO * s}px) scale(${s})`;
-}
 function mostrarFicha(d) {
   $('#f-nombre').textContent = d.nombre;
   $('#f-estilo').textContent = d.estilo;
@@ -73,11 +70,9 @@ for (const d of Object.values(DEPTOS)) {
   b.onclick = () => { turno++; volar(d); };
   d.boton = b;
   $('#deptos').append(b);
-  d.video.addEventListener('loadedmetadata', () => { d.video.currentTime = d.desde; }, { once: true });
-  if (d.video.readyState > 0) d.video.currentTime = d.desde;
 }
 
-/* ---------- Vuelo: zoom sobre el departamento elegido y, desde ahí, su propio video ---------- */
+/* ---------- Vuelo: una sola toma, del edificio entero hasta adentro del departamento elegido ---------- */
 let finVuelo = null;
 async function volar(d) {
   const t = turno, v = d.video;
@@ -85,15 +80,11 @@ async function volar(d) {
   ocultarFicha();
   cargar(d.id + '-living').catch(() => {});
   if (!quieto) {
-    v.pause(); v.currentTime = d.desde; v.playbackRate = d.vel;
+    v.pause(); v.currentTime = 0;
     $$('.vuelo').forEach(x => x.classList.toggle('on', x === v));
-    acercar(d.zoom);
-    await espera(1130);
-    if (t !== turno) return;
     await new Promise(async listo => {
       finVuelo = listo;
       v.onended = listo; v.onerror = listo;
-      v.ontimeupdate = () => { if (v.currentTime >= d.hasta) listo(); };
       $('#t-texto').textContent = `Entrando al ${d.nombre}`;
       estado('vuelo');
       try { await v.play(); } catch { listo(); }
@@ -102,7 +93,6 @@ async function volar(d) {
     if (t !== turno) return;
   }
   await entrar('living');
-  alejar();
 }
 $('#saltar').onclick = () => finVuelo && finVuelo();
 
@@ -213,7 +203,7 @@ canvas.onkeydown = e => {
 
 /* ---------- Navegación ---------- */
 $$('[data-ir]').forEach(b => b.onclick = () => { turno++; entrar(b.dataset.ir); });
-$('#volver').onclick = () => { turno++; alejar(); estado('edificio'); };
+$('#volver').onclick = () => { turno++; estado('edificio'); };
 $('#consultar').onclick = () => {
   turno++;
   $('#m-texto').textContent = `Hola, estuve recorriendo el ${depto.nombre} (${depto.amb} ambientes, ${depto.sup}) y me gustaría coordinar una visita.`;
@@ -223,7 +213,7 @@ $('#consultar').onclick = () => {
 /* ---------- Recorrido completo, sin tocar nada ---------- */
 $('#auto').onclick = async () => {
   const t = ++turno;
-  const guion = [['a', [['living', 5500], ['planta', 3500], ['dormitorio', 5000], ['balcon', 6000]]], ['b', [['living', 6500], ['dormitorio', 6000]]]];
+  const guion = [['a', [['living', 5000], ['cocina', 4500], ['planta', 3500], ['dormitorio', 4500], ['bano', 4500], ['balcon', 5500]]], ['b', [['living', 5000], ['cocina', 4500], ['dormitorio', 4500], ['bano', 4500]]]];
   for (const [id, salas] of guion) {
     await volar(DEPTOS[id]);
     for (const [n, ms] of salas) {
@@ -262,7 +252,7 @@ if (!quieto) {
   $$('.alver').forEach(v => ojo.observe(v));
 } else $$('.alver').forEach(v => v.controls = true);
 
-addEventListener('resize', () => { alejar(); encuadrar(); });
+addEventListener('resize', encuadrar);
 encuadrar();
 requestAnimationFrame(dibujar);
 })();

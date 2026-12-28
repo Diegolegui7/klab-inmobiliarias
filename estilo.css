@@ -67,9 +67,6 @@ figcaption{margin-top:.9rem;max-width:52ch}figcaption strong{display:block;font-
 .depto:hover,.depto:focus-visible,.depto.activo{background:#ee745540;box-shadow:0 0 0 4px var(--coral)}
 .depto span{position:absolute;top:50%;transform:translateY(-50%);background:var(--coral);color:var(--petroleo);font-weight:700;font-size:1.05rem;line-height:1;padding:.6rem .85rem;border-radius:8px;white-space:nowrap}
 .depto.izq span{right:calc(100% + 12px)}.depto.der span{left:calc(100% + 12px)}
-#demo.acercando .depto span,#demo.acercando .depto{opacity:0;transition:opacity .25s}
-#demo.acercando .titular,#demo.acercando::before{opacity:0}
-#demo.acercando #lienzo{transition:transform 1.15s cubic-bezier(.55,0,.8,.55)}
 #lienzo{z-index:1}
 #demo:not([data-estado=edificio]) #deptos{visibility:hidden}
 
@@ -151,8 +148,8 @@ td:last-child{font-weight:650}
   #ficha{display:none}
   .depto span{font-size:.82rem;padding:.4rem .5rem}.depto.izq span{right:auto;left:calc(100% + 6px)}.depto.der span{left:auto;right:calc(100% + 6px)}
   #barra{flex-wrap:wrap;justify-content:center;bottom:3.3rem;gap:.6rem}
-  .ambientes{order:-1;width:100%;justify-content:space-between}
-  .ambientes button{padding:.45rem .6rem;font-size:.92rem}
+  .ambientes{order:-1;width:100%;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+  .ambientes button{padding:.45rem .5rem;font-size:.84rem;white-space:nowrap}
   #ayuda{bottom:10.6rem}
   .maqueta{width:128vw;margin-left:-14vw}
   .maqueta button{font-size:.8rem;padding:.35rem .7rem}
