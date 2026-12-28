@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klab Soft | Presentación para inmobiliarias</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='10' fill='%23EE7455'/></svg>">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="logo-anim">
+    <i class="p izq"></i><i class="p der"></i><i class="p cuerpo"></i><i class="p texto"></i><i class="p punto"></i>
+  </div>
+</div>
+
+<header>
+  <a href="#portada" aria-label="Klab Soft, inicio"><img src="img/logo.webp" alt="Klab Soft" width="139" height="40"></a>
+  <nav>
+    <a href="#hacemos">Qué hacemos</a>
+    <a href="#trabajos">Trabajos</a>
+    <a href="#inmobiliarias">Inmobiliarias</a>
+    <a href="#empezar" class="btn chico">Empezar</a>
+  </nav>
+</header>
+
+<main>
+<section id="portada">
+  <div>
+    <h1>Tecnología a medida para empresas</h1>
+    <p>Somos Klab Soft. Hacemos software, inteligencia artificial, automatización, apps y producción audiovisual, con un solo equipo.</p>
+    <a class="btn" href="#hacemos">Conocer qué hacemos</a>
+  </div>
+</section>
+
+<section id="hacemos" class="claro">
+  <h2>A qué nos dedicamos</h2>
+  <div class="servicios">
+    <div role="tablist" aria-label="Servicios" aria-orientation="vertical">
+      <button role="tab" id="s1" aria-controls="panel" aria-selected="true" data-img="soft" data-t="Sistemas de gestión, portales y paneles hechos a la forma de trabajar de cada empresa: ventas, stock, turnos y clientes en un mismo lugar.">Software a medida</button>
+      <button role="tab" id="s2" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="ia" data-t="Asistentes que atienden las 24 horas, cotizaciones que se calculan solas y sistemas conectados para no cargar dos veces lo mismo.">Inteligencia artificial y automatización</button>
+      <button role="tab" id="s3" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="app" data-t="Órdenes de trabajo, fotos y firmas para el equipo en la calle. Pedidos, turnos y avisos para los clientes.">Apps móviles</button>
+      <button role="tab" id="s4" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="web" data-t="Sitios institucionales, páginas de campaña, tiendas y catálogos conectados con el resto del negocio.">Sitios y tiendas online</button>
+      <button role="tab" id="s5" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="dron" data-t="Filmación aérea real, recorridos 360°, y video e imagen con IA cuando todavía no hay qué filmar.">Drone, video y 3D</button>
+    </div>
+    <div role="tabpanel" id="panel" aria-labelledby="s1">
+      <img src="img/k-soft.webp" alt="">
+      <p>Sistemas de gestión, portales y paneles hechos a la forma de trabajar de cada empresa: ventas, stock, turnos y clientes en un mismo lugar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div>
+    <h2>Un equipo que viene del testing</h2>
+    <p>Klab nace de la experiencia en análisis de sistemas, desarrollo y pruebas. Cada pantalla se prueba antes de entregarla, y el cliente habla directo con quien desarrolla.</p>
+  </div>
+</section>
+
+<section id="trabajos" class="claro">
+  <h2>Algunos trabajos y demos</h2>
+  <div class="obras">
+    <figure><img src="img/k-crm.webp" alt="Pantalla del CRM con la bandeja de consultas" loading="lazy"><figcaption><strong>CRM propio</strong> Cada consulta queda con un responsable y con el historial del cliente a la vista. Datos de ejemplo.</figcaption></figure>
+    <figure><img src="img/k-cotapp.webp" alt="Cotizador en notebook y celular" loading="lazy"><figcaption><strong>Cotizadora automática</strong> El vendedor carga el pedido, y el precio y el PDF salen solos. Imagen ilustrativa.</figcaption></figure>
+    <figure><img src="img/k-ind.webp" alt="Sitio de ingeniería y obras industriales" loading="lazy"><figcaption><strong>Ingeniería industrial</strong> Un sitio con filmación propia de drone que recibe pedidos de cotización.</figcaption></figure>
+  </div>
+</section>
+
+<section id="inmobiliarias">
+  <h2>Todo eso, aplicado a una inmobiliaria</h2>
+  <p>Una foto muestra un ambiente. No muestra cómo se llega, qué se ve desde el balcón ni cómo se conecta con el resto de la casa. Juntamos drone, cámara 3D y software para que el interesado lo recorra antes de visitarlo.</p>
+  <a class="btn" href="#demo">Probar la solución</a>
+</section>
+
+<section id="demo" data-estado="edificio" aria-label="Demo interactiva">
+  <div id="lienzo">
+    <img id="foto" src="img/edificio.jpg" alt="Torre de 12 pisos frente al río, al anochecer">
+    <div id="deptos"></div>
+  </div>
+  <video class="vuelo" id="vuelo-a" src="video/vuelo.mp4" muted playsinline preload="auto"></video>
+  <video class="vuelo" id="vuelo-b" src="video/vuelo-b.mp4" muted playsinline preload="auto"></video>
+  <canvas id="visor" tabindex="0" aria-label="Vista 360 del ambiente. Arrastrá o usá las flechas para mirar alrededor"></canvas>
+  <div id="puertas"></div>
+
+  <div id="planta">
+    <div class="maqueta">
+      <img src="img/planta.jpg" alt="Maqueta 3D del departamento sin techo">
+      <button style="left:37%;top:47%" data-ir="living">Living y cocina</button>
+      <button style="left:58%;top:66%" data-ir="dormitorio">Dormitorio</button>
+      <button style="left:30%;top:71%" data-ir="balcon">Balcón</button>
+    </div>
+  </div>
+
+  <div class="titular">
+    <h2>Elegí un departamento y entrá volando</h2>
+    <p>Hay dos para recorrer: el 10° A y el 7° B.</p>
+    <button class="btn" id="auto">Ver el recorrido completo</button>
+  </div>
+
+  <aside id="ficha" aria-live="polite">
+    <strong id="f-nombre"></strong>
+    <span id="f-estilo"></span>
+    <dl>
+      <div><dt>Ambientes</dt><dd id="f-amb"></dd></div>
+      <div><dt>Superficie</dt><dd id="f-sup"></dd></div>
+      <div><dt>Orientación</dt><dd>Al río</dd></div>
+    </dl>
+  </aside>
+
+  <div id="tablero"><span class="luz"></span><span id="t-texto"></span><button id="saltar">Saltar el vuelo</button></div>
+
+  <div id="barra">
+    <button id="volver">Volver al edificio</button>
+    <div class="ambientes" role="group" aria-label="Ambientes">
+      <button data-ir="living">Living</button>
+      <button data-ir="dormitorio">Dormitorio</button>
+      <button data-ir="balcon">Balcón</button>
+      <button data-ir="planta">Planta 3D</button>
+    </div>
+    <button id="consultar" class="btn chico">Consultar</button>
+  </div>
+  <p id="ayuda">Arrastrá para mirar alrededor</p>
+
+  <dialog id="mensaje">
+    <h2>Así le llega la consulta a la inmobiliaria</h2>
+    <p class="burbuja" id="m-texto"></p>
+    <p>El mensaje se arma solo, con el piso que la persona estuvo recorriendo. En esta demo no se envía nada.</p>
+    <form method="dialog"><button class="btn chico">Seguir recorriendo</button></form>
+  </dialog>
+
+  <small class="aviso">Demo de Klab. Edificio ficticio, imágenes y video generados con IA.</small>
+</section>
+
+<section id="como" class="claro">
+  <h2>Con una propiedad de ustedes, las imágenes son reales</h2>
+  <ol class="pasos">
+    <li>
+      <video src="video/drone-real.mp4" muted loop playsinline preload="metadata" class="alver"></video>
+      <h3>Volamos con drone</h3>
+      <p>Filmamos el frente, el entorno y la llegada hasta el balcón. Este video es una filmación nuestra en una planta industrial.</p>
+    </li>
+    <li>
+      <img src="img/pano-living.jpg" alt="Living desplegado en 360 grados" loading="lazy">
+      <h3>Entramos con cámara 3D</h3>
+      <p>Una toma de 360° por ambiente. Después cada persona mira hacia donde quiere, desde el celular o la computadora.</p>
+    </li>
+    <li>
+      <img src="img/planta.jpg" alt="Maqueta 3D del departamento" loading="lazy">
+      <h3>Lo unimos en un sitio</h3>
+      <p>Edificio, pisos, disponibilidad y recorridos en un solo link, con la marca de la inmobiliaria.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="cambia" class="claro">
+  <h2>Qué cambia para el equipo de ventas</h2>
+  <table>
+    <thead><tr><th scope="col">Hoy</th><th scope="col">Con el recorrido</th></tr></thead>
+    <tbody>
+      <tr><td>El interesado vive en otra ciudad y pide más fotos.</td><td>Recibe un link y recorre cada ambiente por su cuenta.</td></tr>
+      <tr><td>Coordinan una visita y al entrar descubre que no era lo que buscaba.</td><td>Llega a la visita conociendo la planta, la vista y los espacios.</td></tr>
+      <tr><td>Preguntan por un piso que ya se reservó.</td><td>El edificio muestra qué está disponible, reservado o vendido.</td></tr>
+      <tr><td>Entra un “hola, info” sin ningún dato.</td><td>La consulta llega por WhatsApp con el piso que estuvo mirando.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="empezar">
+  <div>
+    <h2>Empecemos con una sola propiedad</h2>
+    <p>Eligen un edificio o un departamento y lo convertimos en un recorrido como este. El precio y el plazo van por escrito antes de filmar, según la cantidad de ambientes y unidades.</p>
+    <a class="btn" href="mailto:comercial@klabsoftware.com?subject=Recorrido%20con%20drone%20y%20c%C3%A1mara%203D">Escribir a comercial@klabsoftware.com</a>
+    <p class="redes"><a href="https://klabsoftware.com.ar/">klabsoftware.com.ar</a> <a href="https://instagram.com/klab.soft">@klab.soft en Instagram</a></p>
+  </div>
+</section>
+</main>
+
+<script src="panoramas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

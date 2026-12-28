@@ -1,0 +1,166 @@
+@font-face{font-family:Schibsted;src:url(img/schibsted.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--petroleo:#05111a;--turquesa:#40e0d0;--verde:#157a72;--coral:#ee7455;--bruma:#e3ecea;--tinta:#0b2430;--gris:#8fa3a8}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.55 Schibsted,system-ui,sans-serif;background:var(--petroleo);color:#fff;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+h1,h2{font-weight:750;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4vw,3.3rem)}
+.btn{display:inline-block;background:var(--turquesa);color:var(--petroleo);font-weight:650;padding:.85rem 1.4rem;border-radius:10px;text-decoration:none}
+.btn:hover{background:#7aeee2}
+.btn.chico{padding:.5rem 1rem;border-radius:8px;font-size:.95rem}
+
+/* apertura */
+#intro{position:fixed;inset:0;z-index:50;background:var(--petroleo);display:grid;place-items:center;transition:opacity .7s;cursor:pointer}
+#intro.fin{opacity:0;pointer-events:none}
+.logo-anim{position:relative;width:520px;height:150px;zoom:1.25}
+.p{position:absolute;inset:0;background:url(img/logo.webp) 0 0/520px 150px no-repeat}
+.punto{clip-path:inset(8px 416px 103px 60px);animation:llega 1.7s cubic-bezier(.3,.05,.2,1) both}
+.p.izq{clip-path:inset(34px 470px 40px 0);animation:deizq .6s 1.5s cubic-bezier(.2,.8,.2,1) both}
+.p.der{clip-path:inset(34px 355px 40px 115px);animation:deder .6s 1.5s cubic-bezier(.2,.8,.2,1) both}
+.cuerpo{clip-path:inset(58px 405px 40px 50px);animation:sube .6s 1.35s cubic-bezier(.2,.8,.2,1) both}
+.texto{animation:abre .9s 1.9s cubic-bezier(.6,0,.2,1) both}
+@keyframes llega{0%{transform:translate(-46vw,-38vh) scale(.35)}45%{transform:translate(16vw,-20vh) scale(.8)}75%{transform:translate(0,-60px)}90%{transform:translate(0,5px)}100%{transform:none}}
+@keyframes deizq{from{transform:translateX(-50px);opacity:0}}
+@keyframes deder{from{transform:translateX(50px);opacity:0}}
+@keyframes sube{from{transform:translateY(40px);opacity:0}}
+@keyframes abre{from{clip-path:inset(0 355px 0 165px)}to{clip-path:inset(0 0 0 165px)}}
+
+header{position:absolute;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:1.1rem clamp(1rem,3vw,2.6rem)}
+header img{display:block}
+nav{display:flex;gap:1.6rem;align-items:center}
+nav a:not(.btn){text-decoration:none;font-weight:550}
+nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+
+/* presentación */
+#portada,#nosotros{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:6rem clamp(1rem,6vw,6rem)}
+#portada{background:linear-gradient(90deg,#05111ae6 15%,transparent 65%),url(img/k-port.webp) 70% 50%/cover}
+#portada h1{font-size:clamp(2.7rem,6.4vw,6.2rem);max-width:10ch}
+#portada p,#nosotros p{max-width:44ch;font-size:1.2rem;margin:1.5rem 0 2rem}
+#nosotros{min-height:80vh;background:linear-gradient(90deg,#05111ae6 10%,transparent 60%),url(img/k-nos.webp) 70% 50%/cover}
+#nosotros h2{max-width:12ch}
+.servicios{display:grid;grid-template-columns:minmax(18rem,1fr) 1.45fr;gap:clamp(1.5rem,4vw,4.5rem);margin-top:clamp(2rem,4vw,3.4rem);align-items:start}
+[role=tab]{display:block;width:100%;text-align:left;font-weight:650;font-size:clamp(1.25rem,2.1vw,1.9rem);line-height:1.15;letter-spacing:-.015em;padding:1.15rem 0;border-top:1px solid #0b243033;color:#4d666f}
+[role=tab]:hover{color:var(--tinta)}
+[role=tab][aria-selected=true]{color:var(--verde);box-shadow:inset 0 3px var(--verde)}
+.claro :focus-visible{outline-color:var(--verde)}
+#panel img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block;background:var(--petroleo)}
+#panel p{font-size:1.2rem;max-width:56ch;margin-top:1.2rem;min-height:4.7em}
+.obras{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(1.5rem,3vw,3rem);margin-top:clamp(2rem,4vw,3.4rem)}
+.obras figure:first-child{grid-row:span 2}
+.obras img{width:100%;display:block;border-radius:6px}
+.obras figure:not(:first-child) img{height:clamp(11rem,17vw,17rem);object-fit:cover;object-position:top}
+figcaption{margin-top:.9rem;max-width:52ch}figcaption strong{display:block;font-size:1.3rem;letter-spacing:-.01em}
+#inmobiliarias{padding:clamp(5rem,12vw,10rem) clamp(1rem,6vw,6rem);display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem clamp(2rem,6vw,6rem);align-items:end}
+#inmobiliarias h2{font-size:clamp(2.3rem,5.4vw,5rem);grid-row:span 2}
+#inmobiliarias p{font-size:1.2rem}#inmobiliarias .btn{justify-self:start}
+
+/* demo */
+#demo{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;overflow:clip;background:var(--petroleo)}
+#lienzo{position:absolute;transform-origin:0 0}
+#foto{width:100%;height:100%;display:block}
+#demo::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(#05111a99,transparent 22%),linear-gradient(90deg,#05111acc,transparent 38%);transition:opacity .5s}
+#demo:not([data-estado=edificio])::before{opacity:.45}
+.depto{position:absolute;z-index:3;border-radius:3px;box-shadow:0 0 0 2px var(--coral);transition:box-shadow .2s,background .2s}
+.depto:hover,.depto:focus-visible,.depto.activo{background:#ee745540;box-shadow:0 0 0 4px var(--coral)}
+.depto span{position:absolute;top:50%;transform:translateY(-50%);background:var(--coral);color:var(--petroleo);font-weight:700;font-size:1.05rem;line-height:1;padding:.6rem .85rem;border-radius:8px;white-space:nowrap}
+.depto.izq span{right:calc(100% + 12px)}.depto.der span{left:calc(100% + 12px)}
+#demo.acercando .depto span,#demo.acercando .depto{opacity:0;transition:opacity .25s}
+#demo.acercando .titular,#demo.acercando::before{opacity:0}
+#demo.acercando #lienzo{transition:transform 1.15s cubic-bezier(.55,0,.8,.55)}
+#lienzo{z-index:1}
+#demo:not([data-estado=edificio]) #deptos{visibility:hidden}
+
+.vuelo,#visor,#planta{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+.vuelo{object-fit:cover}
+#visor{cursor:grab;touch-action:none;outline-offset:-4px}
+#visor:active{cursor:grabbing}
+[data-estado=vuelo] .vuelo.on,[data-estado=sala] #visor,[data-estado=planta] #planta{opacity:1;visibility:visible;transition:opacity .8s}
+[data-estado=vuelo] .vuelo.on{transition:opacity .3s}
+.vuelo,#visor,#planta{z-index:2}
+#planta{background:#051019;display:grid;place-items:center}
+.maqueta{position:relative;width:min(100vw,155vh);aspect-ratio:16/9;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
+.maqueta img{width:100%;display:block}
+.maqueta button,.puerta{position:absolute;transform:translate(-50%,-50%);background:#05111ae0;padding:.5rem .95rem .5rem .8rem;border-radius:99px;font-weight:600;font-size:.95rem;white-space:nowrap}
+.maqueta button::before,.puerta::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:.55rem}
+.maqueta button:hover,.puerta:hover{background:var(--verde)}
+#puertas{position:absolute;inset:0;z-index:4;pointer-events:none;display:none}
+[data-estado=sala] #puertas{display:block}
+.puerta{pointer-events:auto;left:0;top:0}
+
+.titular{position:absolute;z-index:5;left:clamp(1rem,3vw,2.6rem);bottom:clamp(4.5rem,13vh,8rem);width:min(27vw,27rem);transition:opacity .4s}
+.titular h2{font-size:clamp(2.1rem,3.7vw,4rem)}
+.titular p{margin:1.1rem 0 1.6rem;font-size:1.15rem}
+#demo:not([data-estado=edificio]) .titular{opacity:0;visibility:hidden}
+#ficha{position:absolute;z-index:5;right:clamp(1rem,3vw,2.6rem);bottom:clamp(4.5rem,13vh,8rem);width:min(21vw,17rem);background:#05111ad9;padding:1.2rem 1.3rem;border-radius:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+#demo[data-estado=edificio] #ficha.on{opacity:1}
+#ficha strong{font-size:1.9rem;line-height:1;letter-spacing:-.02em;display:block}
+#f-estilo{color:#ffb39d;font-weight:600}
+#ficha dl{margin-top:.8rem}
+#ficha dl div{display:flex;justify-content:space-between;padding:.35rem 0;border-top:1px solid #ffffff22}
+#ficha dt{color:#b9c8cb}#ficha dd{font-weight:600}
+
+#tablero{position:absolute;z-index:6;left:50%;bottom:2.4rem;transform:translateX(-50%);display:none;align-items:center;gap:.8rem;background:#05111ad9;padding:.6rem .7rem .6rem 1.1rem;border-radius:99px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+[data-estado=vuelo] #tablero{display:flex}
+.luz{width:12px;height:12px;border-radius:50%;background:var(--coral);animation:late 1s infinite alternate}
+@keyframes late{to{opacity:.35}}
+#saltar{background:#ffffff1f;border-radius:99px;padding:.3rem .9rem;font-size:.9rem}
+#barra{position:absolute;z-index:6;left:clamp(1rem,3vw,2.6rem);right:clamp(1rem,3vw,2.6rem);bottom:2.2rem;display:none;justify-content:space-between;align-items:center;gap:1rem}
+[data-estado=sala] #barra,[data-estado=planta] #barra{display:flex}
+#volver{background:#05111ad9;border-radius:8px;padding:.5rem 1rem;font-weight:600;font-size:.95rem}
+.ambientes{display:flex;background:#05111ad9;border-radius:12px;padding:5px}
+.ambientes button{padding:.45rem 1.05rem;border-radius:8px;font-weight:600}
+.ambientes button:hover{background:#ffffff1a}
+.ambientes button[aria-pressed=true]{background:#fff;color:var(--petroleo)}
+#ayuda{position:absolute;z-index:5;left:50%;bottom:6.4rem;transform:translateX(-50%);background:#05111ab0;padding:.35rem 1rem;border-radius:99px;font-size:.95rem;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap}
+[data-estado=sala] #ayuda.on{opacity:1}
+.aviso{position:absolute;z-index:5;left:clamp(1rem,3vw,2.6rem);bottom:.55rem;font-size:.8rem;color:#d5e0e1;text-shadow:0 1px 4px #05111a}
+dialog{margin:auto;border:0;border-radius:18px;padding:2rem;max-width:min(30rem,92vw);background:#fff;color:var(--tinta)}
+dialog::backdrop{background:#05111ab8}
+dialog h2{font-size:1.6rem}
+.burbuja{background:#d9f7d0;border-radius:14px 14px 3px 14px;padding:.9rem 1.1rem;margin:1.3rem 0 1rem 2rem}
+dialog form{margin-top:1.3rem}
+
+/* contenido */
+.claro{background:var(--bruma);color:var(--tinta);padding:clamp(4rem,9vw,8rem) clamp(1rem,6vw,6rem)}
+#cambia{padding-top:0}
+.claro h2{max-width:18ch}
+.pasos{list-style:none;padding:0;margin-top:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(1.2rem,2.4vw,2.4rem)}
+.pasos video,.pasos img{width:100%;height:clamp(14rem,27vw,25rem);object-fit:cover;display:block;border-radius:6px;background:var(--petroleo)}
+.pasos h3{font-size:1.4rem;letter-spacing:-.01em;margin:1.2rem 0 .4rem}
+.pasos p{max-width:42ch}
+table{width:100%;border-collapse:collapse;margin-top:clamp(2rem,4vw,3.4rem);text-align:left}
+th{font-size:1rem;font-weight:650;padding-bottom:.8rem}
+td{width:50%;padding:1.35rem 2.5rem 1.35rem 0;border-top:1px solid #0b243033;vertical-align:top;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.4}
+td:first-child{color:#4d666f}
+td:last-child{font-weight:650}
+#empezar{min-height:80vh;display:grid;align-items:end;padding:clamp(3rem,7vw,6rem) clamp(1rem,6vw,6rem);background:linear-gradient(90deg,#05111af0 20%,#05111a55),url(img/living.jpg) 50% 55%/cover}
+#empezar p{max-width:52ch;margin:1.3rem 0 2rem;font-size:1.15rem}
+#empezar .redes{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:1.6rem 0 0;font-size:1rem}
+
+@media (max-width:860px){
+  #portada{background:linear-gradient(#05111a99,#05111ad9 30% 70%,#05111a66),url(img/k-port.webp) 70% 50%/cover}
+  .logo-anim{zoom:.62}
+  nav a:not(.btn){display:none}
+  #demo::before{background:linear-gradient(#05111a99,transparent 20%),linear-gradient(transparent 45%,#05111af2 78%)}
+  #lienzo{-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+  .titular{width:auto;right:1rem;bottom:3.6rem}
+  .titular p{margin:.6rem 0 1rem}
+  #ficha{display:none}
+  .depto span{font-size:.82rem;padding:.4rem .5rem}.depto.izq span{right:auto;left:calc(100% + 6px)}.depto.der span{left:auto;right:calc(100% + 6px)}
+  #barra{flex-wrap:wrap;justify-content:center;bottom:3.3rem;gap:.6rem}
+  .ambientes{order:-1;width:100%;justify-content:space-between}
+  .ambientes button{padding:.45rem .6rem;font-size:.92rem}
+  #ayuda{bottom:10.6rem}
+  .maqueta{width:128vw;margin-left:-14vw}
+  .maqueta button{font-size:.8rem;padding:.35rem .7rem}
+  .pasos,.servicios,.obras,#inmobiliarias{grid-template-columns:1fr}
+  .obras figure:first-child{grid-row:auto}
+  [role=tab]{padding:.8rem 0}
+  td{padding-right:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
