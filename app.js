@@ -128,10 +128,10 @@ function crearVisor(canvas) {
       ok(tx);
     };
     im.onerror = mal;
-    im.src = PANORAMAS[n];
+    im.src = PANORAMAS[n] || n; // nombre de la demo o ruta a un archivo
   });
   // borde: espacio libre [costados, arriba, abajo] para no tapar los controles con las puertas
-  function pintar(tx, yaw, pitch, fov, puertas, [bx, ba, bb]) {
+  function pintar(tx, yaw, pitch, fov, puertas, [bx, ba, bb], alto = ALTO) {
     const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
@@ -140,10 +140,10 @@ function crearVisor(canvas) {
     const f = Math.tan(fov / 2), asp = w / h;
     gl.bindTexture(gl.TEXTURE_2D, tx);
     gl.uniform1f(uni.yaw, yaw); gl.uniform1f(uni.pitch, pitch); gl.uniform1f(uni.f, f);
-    gl.uniform1f(uni.asp, asp); gl.uniform1f(uni.alto, ALTO);
+    gl.uniform1f(uni.asp, asp); gl.uniform1f(uni.alto, alto);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     for (const p of puertas) {
-      const lon = p.u * 2 * Math.PI - yaw, lat = (.5 - p.v) * ALTO;
+      const lon = p.u * 2 * Math.PI - yaw, lat = (.5 - p.v) * alto;
       const x = Math.sin(lon) * Math.cos(lat), y0 = Math.sin(lat), z0 = Math.cos(lon) * Math.cos(lat);
       const y = y0 * Math.cos(pitch) - z0 * Math.sin(pitch), z = z0 * Math.cos(pitch) + y0 * Math.sin(pitch);
       const px = (x / z / f / asp + 1) / 2 * w, py = (1 - y / z / f) / 2 * h;
@@ -154,7 +154,7 @@ function crearVisor(canvas) {
   }
   return { gl, cargar, pintar };
 }
-const limitar = (pitch, fov) => { const t = Math.max(0, ALTO / 2 - fov / 2 - .02); return Math.max(-t, Math.min(t, pitch)); };
+const limitar = (pitch, fov, alto = ALTO) => { const t = Math.max(0, alto / 2 - fov / 2 - .02); return Math.max(-t, Math.min(t, pitch)); };
 const armarPuertas = (puertas, ir) => puertas.map(p => {
   const el = document.createElement('button');
   el.className = 'puerta'; el.textContent = p.t; el.style.display = 'none';
@@ -241,8 +241,9 @@ $('#auto').onclick = async () => {
 (() => {
   const caja = $('#visita'), lz = caja.querySelector('canvas'), v = crearVisor(lz);
   if (!v.gl) { caja.replaceChildren(caja.querySelector('img')); return; }
-  let yaw = DEPTOS.a.salas.living.mira * 2 * Math.PI, pitch = -.06, tx = null, gira = true, visible = false, antes = 0, toque = null;
-  const FOV = 1.25;
+  let yaw = .27 * 2 * Math.PI, pitch = -.06, tx = null, gira = true, visible = false, antes = 0, toque = null;
+  // foto 360 completa (180 grados de alto): cayley_interior, Greg Zaal / Poly Haven, licencia CC0
+  const FOV = 1.25, FOTO = 'img/recorrido-360.jpg';
   const tocar = () => { gira = false; caja.classList.add('tocado'); };
   lz.onpointerdown = e => { tocar(); lz.setPointerCapture(e.pointerId); toque = [e.clientX, e.clientY]; };
   lz.onpointermove = e => {
@@ -269,13 +270,13 @@ $('#auto').onclick = async () => {
     const dt = Math.min(ms - antes, 50); antes = ms;
     if (!tx) return;
     if (gira && !quieto) yaw += dt * .00011;
-    pitch = limitar(pitch, FOV);
-    v.pintar(tx, yaw, pitch, FOV, [], [0, 0, 0]);
+    pitch = limitar(pitch, FOV, Math.PI);
+    v.pintar(tx, yaw, pitch, FOV, [], [0, 0, 0], Math.PI);
   }
   // recién carga y dibuja cuando se ve en pantalla
   new IntersectionObserver(([e]) => {
     const estaba = visible; visible = e.isIntersecting;
-    if (visible && !estaba) { if (!tx) v.cargar('a-living').then(t => { tx = t; lz.classList.add('listo'); }, () => {}); requestAnimationFrame(cuadro); }
+    if (visible && !estaba) { if (!tx) v.cargar(FOTO).then(t => { tx = t; lz.classList.add('listo'); }, () => {}); requestAnimationFrame(cuadro); }
   }, { rootMargin: '200px' }).observe(caja);
 })();
 
