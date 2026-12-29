@@ -122,8 +122,20 @@ dialog form{margin-top:1.3rem}
 #cambia,#trabajos{padding-top:0}
 .bajada{max-width:56ch;margin-top:1.2rem;font-size:1.2rem}
 .claro h2{max-width:18ch}
-.pasos{list-style:none;padding:0;margin-top:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(1.2rem,2.4vw,2.4rem)}
+.pasos{list-style:none;padding:0;margin-top:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:clamp(1.2rem,2.4vw,2.4rem)}
 .pasos video,.pasos img{width:100%;height:clamp(14rem,27vw,25rem);object-fit:cover;display:block;border-radius:6px;background:var(--petroleo)}
+#visita{position:relative;height:clamp(14rem,27vw,25rem);overflow:hidden;border-radius:6px;background:var(--petroleo);color:#fff}
+#visita canvas,#visita>img{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+#visita canvas{cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .5s;outline-offset:-4px}
+#visita canvas.listo{opacity:1}
+#visita canvas:active{cursor:grabbing}
+.v-ampliar{position:absolute;right:.7rem;top:.7rem;width:2.3rem;height:2.3rem;display:grid;place-items:center;background:#05111ad9;border-radius:8px}
+.v-ampliar:hover{background:var(--verde)}
+.pasos .v-ayuda{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);max-width:none;white-space:nowrap;background:#05111ad9;padding:.3rem .9rem;border-radius:99px;font-size:.88rem;pointer-events:none;transition:opacity .4s}
+#visita.tocado .v-ayuda{opacity:0}
+#visita.grande{position:fixed;inset:0;height:auto;z-index:40;border-radius:0}
+#visita.grande canvas{touch-action:none}
+#visita :focus-visible{outline-color:var(--turquesa)}
 .pasos h3{font-size:1.4rem;letter-spacing:-.01em;margin:1.2rem 0 .4rem}
 .pasos p{max-width:42ch}
 table{width:100%;border-collapse:collapse;margin-top:clamp(2rem,4vw,3.4rem);text-align:left}
@@ -152,6 +164,7 @@ td:last-child{font-weight:650}
   .maqueta{width:128vw;margin-left:-14vw}
   .maqueta button{font-size:.8rem;padding:.35rem .7rem}
   .pasos,.servicios,.obras{grid-template-columns:1fr}
+  #visita:not(.grande){height:24rem}
   .obras figure:first-child{grid-row:auto}
   [role=tab]{padding:.8rem 0}
   td{padding-right:1rem}

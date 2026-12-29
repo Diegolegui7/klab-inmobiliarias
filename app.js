@@ -96,68 +96,81 @@ async function volar(d) {
 }
 $('#saltar').onclick = () => finVuelo && finVuelo();
 
-/* ---------- Visor 360 (WebGL) ---------- */
-const gl = canvas.getContext('webgl', { antialias: false });
+/* ---------- Visor 360 (WebGL): lo usan la demo grande y el recorrido de "Herramientas" ---------- */
 const ALTO = 2 * Math.PI * 1312 / 3061; // ángulo vertical que cubre cada foto
-let yaw = 0, pitch = 0, fov = 1.25, sala = null, girar = true, ultimo = 0, uni = {};
-const texturas = {};
-if (gl) {
-  const prog = gl.createProgram();
-  [[gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}'],
-   [gl.FRAGMENT_SHADER, `precision highp float;varying vec2 q;uniform sampler2D t;uniform float yaw,pitch,f,asp,alto;
-    void main(){vec3 d=normalize(vec3(q.x*asp*f,q.y*f,1.));
-    float c=cos(pitch),s=sin(pitch);d=vec3(d.x,d.y*c+d.z*s,d.z*c-d.y*s);
-    float lon=atan(d.x,d.z)+yaw,lat=asin(clamp(d.y,-1.,1.));
-    gl_FragColor=texture2D(t,vec2(fract(lon/6.2831853),clamp(.5-lat/alto,.001,.999)));}`]]
-  .forEach(([tipo, src]) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); });
-  gl.linkProgram(prog); gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  gl.enableVertexAttribArray(gl.getAttribLocation(prog, 'p'));
-  gl.vertexAttribPointer(gl.getAttribLocation(prog, 'p'), 2, gl.FLOAT, false, 0, 0);
-  ['yaw', 'pitch', 'f', 'asp', 'alto'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
-}
-const cargar = n => texturas[n] ||= new Promise((ok, mal) => {
-  if (!gl) return mal();
-  const im = new Image();
-  im.onload = () => {
-    const tx = gl.createTexture();
+function crearVisor(canvas) {
+  const gl = canvas.getContext('webgl', { antialias: false }), uni = {}, texturas = {};
+  if (gl) {
+    const prog = gl.createProgram();
+    [[gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}'],
+     [gl.FRAGMENT_SHADER, `precision highp float;varying vec2 q;uniform sampler2D t;uniform float yaw,pitch,f,asp,alto;
+      void main(){vec3 d=normalize(vec3(q.x*asp*f,q.y*f,1.));
+      float c=cos(pitch),s=sin(pitch);d=vec3(d.x,d.y*c+d.z*s,d.z*c-d.y*s);
+      float lon=atan(d.x,d.z)+yaw,lat=asin(clamp(d.y,-1.,1.));
+      gl_FragColor=texture2D(t,vec2(fract(lon/6.2831853),clamp(.5-lat/alto,.001,.999)));}`]]
+    .forEach(([tipo, src]) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(prog, s); });
+    gl.linkProgram(prog); gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(gl.getAttribLocation(prog, 'p'));
+    gl.vertexAttribPointer(gl.getAttribLocation(prog, 'p'), 2, gl.FLOAT, false, 0, 0);
+    ['yaw', 'pitch', 'f', 'asp', 'alto'].forEach(n => uni[n] = gl.getUniformLocation(prog, n));
+  }
+  const cargar = n => texturas[n] ||= new Promise((ok, mal) => {
+    if (!gl) return mal();
+    const im = new Image();
+    im.onload = () => {
+      const tx = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
+      for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]])
+        gl.texParameteri(gl.TEXTURE_2D, k, v);
+      ok(tx);
+    };
+    im.onerror = mal;
+    im.src = PANORAMAS[n];
+  });
+  // borde: espacio libre [costados, arriba, abajo] para no tapar los controles con las puertas
+  function pintar(tx, yaw, pitch, fov, puertas, [bx, ba, bb]) {
+    const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    const f = Math.tan(fov / 2), asp = w / h;
     gl.bindTexture(gl.TEXTURE_2D, tx);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-    for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]])
-      gl.texParameteri(gl.TEXTURE_2D, k, v);
-    ok(tx);
-  };
-  im.onerror = mal;
-  im.src = PANORAMAS[n];
+    gl.uniform1f(uni.yaw, yaw); gl.uniform1f(uni.pitch, pitch); gl.uniform1f(uni.f, f);
+    gl.uniform1f(uni.asp, asp); gl.uniform1f(uni.alto, ALTO);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    for (const p of puertas) {
+      const lon = p.u * 2 * Math.PI - yaw, lat = (.5 - p.v) * ALTO;
+      const x = Math.sin(lon) * Math.cos(lat), y0 = Math.sin(lat), z0 = Math.cos(lon) * Math.cos(lat);
+      const y = y0 * Math.cos(pitch) - z0 * Math.sin(pitch), z = z0 * Math.cos(pitch) + y0 * Math.sin(pitch);
+      const px = (x / z / f / asp + 1) / 2 * w, py = (1 - y / z / f) / 2 * h;
+      const ve = z > .1 && px > bx && px < w - bx && py > ba && py < h - bb;
+      p.el.style.display = ve ? '' : 'none';
+      if (ve) p.el.style.transform = `translate(-50%,-50%) translate(${px}px,${py}px)`;
+    }
+  }
+  return { gl, cargar, pintar };
+}
+const limitar = (pitch, fov) => { const t = Math.max(0, ALTO / 2 - fov / 2 - .02); return Math.max(-t, Math.min(t, pitch)); };
+const armarPuertas = (puertas, ir) => puertas.map(p => {
+  const el = document.createElement('button');
+  el.className = 'puerta'; el.textContent = p.t; el.style.display = 'none';
+  el.onclick = () => ir(p.ir);
+  return { ...p, el };
 });
-let texActual = null;
+
+const { gl, cargar, pintar } = crearVisor(canvas);
+let yaw = 0, pitch = 0, fov = 1.25, puertas = [], girar = true, ultimo = 0, texActual = null;
 function dibujar(ms) {
   requestAnimationFrame(dibujar);
   const dt = Math.min(ms - ultimo, 50); ultimo = ms;
   if (demo.dataset.estado !== 'sala' || !texActual) return;
-  const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
-  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    gl.viewport(0, 0, canvas.width, canvas.height);
-  }
   if (girar && !quieto) yaw += dt * .00011;
-  const tope = Math.max(0, ALTO / 2 - fov / 2 - .02);
-  pitch = Math.max(-tope, Math.min(tope, pitch));
-  const f = Math.tan(fov / 2), asp = w / h;
-  gl.bindTexture(gl.TEXTURE_2D, texActual);
-  gl.uniform1f(uni.yaw, yaw); gl.uniform1f(uni.pitch, pitch); gl.uniform1f(uni.f, f);
-  gl.uniform1f(uni.asp, asp); gl.uniform1f(uni.alto, ALTO);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
-  for (const p of sala.puertas) {
-    const lon = p.u * 2 * Math.PI - yaw, lat = (.5 - p.v) * ALTO;
-    const x = Math.sin(lon) * Math.cos(lat), y0 = Math.sin(lat), z0 = Math.cos(lon) * Math.cos(lat);
-    const y = y0 * Math.cos(pitch) - z0 * Math.sin(pitch), z = z0 * Math.cos(pitch) + y0 * Math.sin(pitch);
-    const px = (x / z / f / asp + 1) / 2 * w, py = (1 - y / z / f) / 2 * h;
-    const ve = z > .1 && px > 70 && px < w - 70 && py > 90 && py < h - 130;
-    p.el.style.display = ve ? '' : 'none';
-    if (ve) p.el.style.transform = `translate(-50%,-50%) translate(${px}px,${py}px)`;
-  }
+  pitch = limitar(pitch, fov);
+  pintar(texActual, yaw, pitch, fov, puertas, [70, 90, 130]);
 }
 
 const marcar = n => $$('.ambientes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.ir === n));
@@ -168,13 +181,9 @@ async function entrar(n) {
   if (n !== 'planta') { try { tx = await cargar(d.id + '-' + n); } catch {} }
   if (d !== depto) return;
   if (!tx) { marcar('planta'); estado('planta'); return; }
-  texActual = tx; sala = s; yaw = s.mira * 2 * Math.PI; pitch = -.06; fov = 1.25; girar = true;
-  $('#puertas').replaceChildren(...s.puertas.map(p => {
-    p.el = document.createElement('button');
-    p.el.className = 'puerta'; p.el.textContent = p.t; p.el.style.display = 'none';
-    p.el.onclick = () => { turno++; entrar(p.ir); };
-    return p.el;
-  }));
+  texActual = tx; yaw = s.mira * 2 * Math.PI; pitch = -.06; fov = 1.25; girar = true;
+  puertas = armarPuertas(s.puertas, ir => { turno++; entrar(ir); });
+  $('#puertas').replaceChildren(...puertas.map(p => p.el));
   marcar(n); estado('sala');
   ayuda.classList.add('on');
 }
@@ -227,6 +236,48 @@ $('#auto').onclick = async () => {
     if (t !== turno) return;
   }
 };
+
+/* ---------- Imagen 360 de "Herramientas": arrastrar y pantalla completa ---------- */
+(() => {
+  const caja = $('#visita'), lz = caja.querySelector('canvas'), v = crearVisor(lz);
+  if (!v.gl) { caja.replaceChildren(caja.querySelector('img')); return; }
+  let yaw = DEPTOS.a.salas.living.mira * 2 * Math.PI, pitch = -.06, tx = null, gira = true, visible = false, antes = 0, toque = null;
+  const FOV = 1.25;
+  const tocar = () => { gira = false; caja.classList.add('tocado'); };
+  lz.onpointerdown = e => { tocar(); lz.setPointerCapture(e.pointerId); toque = [e.clientX, e.clientY]; };
+  lz.onpointermove = e => {
+    if (!toque) return;
+    const k = FOV / lz.clientHeight;
+    yaw -= (e.clientX - toque[0]) * k; pitch += (e.clientY - toque[1]) * k; toque = [e.clientX, e.clientY];
+  };
+  lz.onpointerup = lz.onpointercancel = () => { toque = null; };
+  lz.onkeydown = e => {
+    const m = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] }[e.key];
+    if (m) { e.preventDefault(); tocar(); yaw += m[0]; pitch += m[1]; }
+  };
+  const boton = $('.v-ampliar');
+  const ampliar = si => {
+    caja.classList.toggle('grande', si);
+    document.documentElement.style.overflow = si ? 'hidden' : '';
+    boton.setAttribute('aria-label', si ? 'Salir de pantalla completa' : 'Ver en pantalla completa');
+  };
+  boton.onclick = () => ampliar(!caja.classList.contains('grande'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && caja.classList.contains('grande')) ampliar(false); });
+  function cuadro(ms) {
+    if (!visible) return;
+    requestAnimationFrame(cuadro);
+    const dt = Math.min(ms - antes, 50); antes = ms;
+    if (!tx) return;
+    if (gira && !quieto) yaw += dt * .00011;
+    pitch = limitar(pitch, FOV);
+    v.pintar(tx, yaw, pitch, FOV, [], [0, 0, 0]);
+  }
+  // recién carga y dibuja cuando se ve en pantalla
+  new IntersectionObserver(([e]) => {
+    const estaba = visible; visible = e.isIntersecting;
+    if (visible && !estaba) { if (!tx) v.cargar('a-living').then(t => { tx = t; lz.classList.add('listo'); }, () => {}); requestAnimationFrame(cuadro); }
+  }, { rootMargin: '200px' }).observe(caja);
+})();
 
 /* ---------- Servicios ---------- */
 const tabs = $$('[role=tab]');

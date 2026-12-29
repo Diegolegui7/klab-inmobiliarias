@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Klab Soft | Tours virtuales 360 y drone para inmobiliarias</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='10' fill='%23EE7455'/></svg>">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 </head>
 <body>
 
@@ -106,7 +106,12 @@
       <p>Filmamos la propiedad y su entorno desde el aire para mostrar su ubicación, accesos y características. Editamos el material para que puedan utilizarlo en publicaciones y presentaciones.</p>
     </li>
     <li>
-      <img src="img/pano-living.jpg" alt="Living desplegado en 360 grados" loading="lazy">
+      <div id="visita">
+        <img src="img/pano-living.jpg" alt="" loading="lazy">
+        <canvas tabindex="0" aria-label="Recorrido 360 de ejemplo. Arrastrá o usá las flechas para mirar alrededor"></canvas>
+        <button class="v-ampliar" aria-label="Ver en pantalla completa"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button>
+        <p class="v-ayuda">Arrastrá para mirar alrededor</p>
+      </div>
       <h3>Recorrido virtual 360°</h3>
       <p>Capturamos los ambientes de la propiedad y creamos un recorrido interactivo. Los interesados pueden explorar los espacios a su ritmo desde el celular o la computadora.</p>
     </li>
@@ -177,6 +182,6 @@
 </main>
 
 <script src="panoramas.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
