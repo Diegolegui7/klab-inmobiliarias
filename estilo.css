@@ -36,8 +36,8 @@ nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
 
 /* presentación */
 #portada,#nosotros{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:6rem clamp(1rem,6vw,6rem)}
-#portada{background:linear-gradient(90deg,#05111ae6 15%,transparent 65%),url(img/k-port.webp) 70% 50%/cover}
-#portada h1{font-size:clamp(2.7rem,6.4vw,6.2rem);max-width:10ch}
+#portada{background:linear-gradient(#05111acc,transparent 20%),linear-gradient(90deg,#05111ae6 15%,transparent 65%),url(img/portada.jpg) 60% 50%/cover}
+#portada h1{font-size:clamp(2.6rem,5.6vw,5.4rem);max-width:13ch}
 #portada p,#nosotros p{max-width:44ch;font-size:1.2rem;margin:1.5rem 0 2rem}
 #nosotros{min-height:80vh;background:linear-gradient(90deg,#05111ae6 10%,transparent 60%),url(img/k-nos.webp) 70% 50%/cover}
 #nosotros h2{max-width:12ch}
@@ -53,9 +53,6 @@ nav a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
 .obras img{width:100%;display:block;border-radius:6px}
 .obras figure:not(:first-child) img{height:clamp(11rem,17vw,17rem);object-fit:cover;object-position:top}
 figcaption{margin-top:.9rem;max-width:52ch}figcaption strong{display:block;font-size:1.3rem;letter-spacing:-.01em}
-#inmobiliarias{padding:clamp(5rem,12vw,10rem) clamp(1rem,6vw,6rem);display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem clamp(2rem,6vw,6rem);align-items:end}
-#inmobiliarias h2{font-size:clamp(2.3rem,5.4vw,5rem);grid-row:span 2}
-#inmobiliarias p{font-size:1.2rem}#inmobiliarias .btn{justify-self:start}
 
 /* demo */
 #demo{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;overflow:clip;background:var(--petroleo)}
@@ -122,7 +119,8 @@ dialog form{margin-top:1.3rem}
 
 /* contenido */
 .claro{background:var(--bruma);color:var(--tinta);padding:clamp(4rem,9vw,8rem) clamp(1rem,6vw,6rem)}
-#cambia{padding-top:0}
+#cambia,#trabajos{padding-top:0}
+.bajada{max-width:56ch;margin-top:1.2rem;font-size:1.2rem}
 .claro h2{max-width:18ch}
 .pasos{list-style:none;padding:0;margin-top:clamp(2rem,5vw,4rem);display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(1.2rem,2.4vw,2.4rem)}
 .pasos video,.pasos img{width:100%;height:clamp(14rem,27vw,25rem);object-fit:cover;display:block;border-radius:6px;background:var(--petroleo)}
@@ -138,7 +136,7 @@ td:last-child{font-weight:650}
 #empezar .redes{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:1.6rem 0 0;font-size:1rem}
 
 @media (max-width:860px){
-  #portada{background:linear-gradient(#05111a99,#05111ad9 30% 70%,#05111a66),url(img/k-port.webp) 70% 50%/cover}
+  #portada{background:linear-gradient(#05111a99,#05111ad9 30% 70%,#05111a66),url(img/portada.jpg) 45% 50%/cover}
   .logo-anim{zoom:.62}
   nav a:not(.btn){display:none}
   #demo::before{background:linear-gradient(#05111a99,transparent 20%),linear-gradient(transparent 45%,#05111af2 78%)}
@@ -153,7 +151,7 @@ td:last-child{font-weight:650}
   #ayuda{bottom:10.6rem}
   .maqueta{width:128vw;margin-left:-14vw}
   .maqueta button{font-size:.8rem;padding:.35rem .7rem}
-  .pasos,.servicios,.obras,#inmobiliarias{grid-template-columns:1fr}
+  .pasos,.servicios,.obras{grid-template-columns:1fr}
   .obras figure:first-child{grid-row:auto}
   [role=tab]{padding:.8rem 0}
   td{padding-right:1rem}

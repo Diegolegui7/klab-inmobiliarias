@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Klab Soft | Presentación para inmobiliarias</title>
+<title>Klab Soft | Tours virtuales 360 y drone para inmobiliarias</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='10' fill='%23EE7455'/></svg>">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 
@@ -18,9 +18,9 @@
 <header>
   <a href="#portada" aria-label="Klab Soft, inicio"><img src="img/logo.webp" alt="Klab Soft" width="139" height="40"></a>
   <nav>
-    <a href="#hacemos">Qué hacemos</a>
-    <a href="#trabajos">Trabajos</a>
-    <a href="#inmobiliarias">Inmobiliarias</a>
+    <a href="#demo">Recorrido</a>
+    <a href="#como">Cómo trabajamos</a>
+    <a href="#hacemos">Qué más hacemos</a>
     <a href="#empezar" class="btn chico">Empezar</a>
   </nav>
 </header>
@@ -28,49 +28,10 @@
 <main>
 <section id="portada">
   <div>
-    <h1>Tecnología a medida para empresas</h1>
-    <p>Somos Klab Soft. Hacemos software, inteligencia artificial, automatización, apps y producción audiovisual, con un solo equipo.</p>
-    <a class="btn" href="#hacemos">Conocer qué hacemos</a>
+    <h1>Mostrá cada propiedad desde una nueva perspectiva</h1>
+    <p>Hacemos tours virtuales con cámara 360 y videos con drone para inmobiliarias. Tus clientes conocen la propiedad por dentro antes de ir a visitarla.</p>
+    <a class="btn" href="#demo">Recorrer un departamento</a>
   </div>
-</section>
-
-<section id="hacemos" class="claro">
-  <h2>A qué nos dedicamos</h2>
-  <div class="servicios">
-    <div role="tablist" aria-label="Servicios" aria-orientation="vertical">
-      <button role="tab" id="s1" aria-controls="panel" aria-selected="true" data-img="soft" data-t="Sistemas de gestión, portales y paneles hechos a la forma de trabajar de cada empresa: ventas, stock, turnos y clientes en un mismo lugar.">Software a medida</button>
-      <button role="tab" id="s2" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="ia" data-t="Asistentes que atienden las 24 horas, cotizaciones que se calculan solas y sistemas conectados para no cargar dos veces lo mismo.">Inteligencia artificial y automatización</button>
-      <button role="tab" id="s3" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="app" data-t="Órdenes de trabajo, fotos y firmas para el equipo en la calle. Pedidos, turnos y avisos para los clientes.">Apps móviles</button>
-      <button role="tab" id="s4" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="web" data-t="Sitios institucionales, páginas de campaña, tiendas y catálogos conectados con el resto del negocio.">Sitios y tiendas online</button>
-      <button role="tab" id="s5" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="dron" data-t="Filmación aérea real, recorridos 360°, y video e imagen con IA cuando todavía no hay qué filmar.">Drone, video y 3D</button>
-    </div>
-    <div role="tabpanel" id="panel" aria-labelledby="s1">
-      <img src="img/k-soft.webp" alt="">
-      <p>Sistemas de gestión, portales y paneles hechos a la forma de trabajar de cada empresa: ventas, stock, turnos y clientes en un mismo lugar.</p>
-    </div>
-  </div>
-</section>
-
-<section id="nosotros">
-  <div>
-    <h2>Un equipo que viene del testing</h2>
-    <p>Klab nace de la experiencia en análisis de sistemas, desarrollo y pruebas. Cada pantalla se prueba antes de entregarla, y el cliente habla directo con quien desarrolla.</p>
-  </div>
-</section>
-
-<section id="trabajos" class="claro">
-  <h2>Algunos trabajos y demos</h2>
-  <div class="obras">
-    <figure><img src="img/k-crm.webp" alt="Pantalla del CRM con la bandeja de consultas" loading="lazy"><figcaption><strong>CRM propio</strong> Cada consulta queda con un responsable y con el historial del cliente a la vista. Datos de ejemplo.</figcaption></figure>
-    <figure><img src="img/k-cotapp.webp" alt="Cotizador en notebook y celular" loading="lazy"><figcaption><strong>Cotizadora automática</strong> El vendedor carga el pedido, y el precio y el PDF salen solos. Imagen ilustrativa.</figcaption></figure>
-    <figure><img src="img/k-ind.webp" alt="Sitio de ingeniería y obras industriales" loading="lazy"><figcaption><strong>Ingeniería industrial</strong> Un sitio con filmación propia de drone que recibe pedidos de cotización.</figcaption></figure>
-  </div>
-</section>
-
-<section id="inmobiliarias">
-  <h2>Todo eso, aplicado a una inmobiliaria</h2>
-  <p>Una foto muestra un ambiente. No muestra cómo se llega, qué se ve desde el balcón ni cómo se conecta con el resto de la casa. Juntamos drone, cámara 3D y software para que el interesado lo recorra antes de visitarlo.</p>
-  <a class="btn" href="#demo">Probar la solución</a>
 </section>
 
 <section id="demo" data-estado="edificio" aria-label="Demo interactiva">
@@ -178,9 +139,44 @@
     <p class="redes"><a href="https://klabsoftware.com.ar/">klabsoftware.com.ar</a> <a href="https://instagram.com/klab.soft">@klab.soft en Instagram</a></p>
   </div>
 </section>
+
+<section id="hacemos" class="claro">
+  <h2>Además hacemos software, IA, apps y sitios</h2>
+  <p class="bajada">Somos Klab Soft. El mismo equipo que filma y arma el recorrido también desarrolla sistemas a medida, para inmobiliarias y para otras empresas.</p>
+  <div class="servicios">
+    <div role="tablist" aria-label="Servicios" aria-orientation="vertical">
+      <button role="tab" id="s1" aria-controls="panel" aria-selected="true" data-img="soft" data-t="Sistemas de gestión, portales y paneles hechos a la forma de trabajar de cada empresa: ventas, stock, turnos y clientes en un mismo lugar.">Software a medida</button>
+      <button role="tab" id="s2" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="ia" data-t="Asistentes que atienden las 24 horas, cotizaciones que se calculan solas y sistemas conectados para no cargar dos veces lo mismo.">Inteligencia artificial y automatización</button>
+      <button role="tab" id="s3" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="app" data-t="Órdenes de trabajo, fotos y firmas para el equipo en la calle. Pedidos, turnos y avisos para los clientes.">Apps móviles</button>
+      <button role="tab" id="s4" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="web" data-t="Sitios institucionales, páginas de campaña, tiendas y catálogos conectados con el resto del negocio.">Sitios y tiendas online</button>
+      <button role="tab" id="s5" aria-controls="panel" aria-selected="false" tabindex="-1" data-img="dron" data-t="Filmación aérea real, recorridos 360°, y video e imagen con IA cuando todavía no hay qué filmar.">Drone, video y 3D</button>
+    </div>
+    <div role="tabpanel" id="panel" aria-labelledby="s1">
+      <img src="img/k-soft.webp" alt="">
+      <p>Sistemas de gestión, portales y paneles hechos a la forma de trabajar de cada empresa: ventas, stock, turnos y clientes en un mismo lugar.</p>
+    </div>
+  </div>
+</section>
+
+<section id="trabajos" class="claro">
+  <h2>Algunos trabajos y demos</h2>
+  <div class="obras">
+    <figure><img src="img/k-crm.webp" alt="Pantalla del CRM con la bandeja de consultas" loading="lazy"><figcaption><strong>CRM propio</strong> Cada consulta queda con un responsable y con el historial del cliente a la vista. Datos de ejemplo.</figcaption></figure>
+    <figure><img src="img/k-cotapp.webp" alt="Cotizador en notebook y celular" loading="lazy"><figcaption><strong>Cotizadora automática</strong> El vendedor carga el pedido, y el precio y el PDF salen solos. Imagen ilustrativa.</figcaption></figure>
+    <figure><img src="img/k-ind.webp" alt="Sitio de ingeniería y obras industriales" loading="lazy"><figcaption><strong>Ingeniería industrial</strong> Un sitio con filmación propia de drone que recibe pedidos de cotización.</figcaption></figure>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div>
+    <h2>Un equipo que viene del testing</h2>
+    <p>Klab nace de la experiencia en análisis de sistemas, desarrollo y pruebas. Cada pantalla se prueba antes de entregarla, y el cliente habla directo con quien desarrolla.</p>
+    <a class="btn" href="#empezar">Empezar con una propiedad</a>
+  </div>
+</section>
 </main>
 
 <script src="panoramas.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
